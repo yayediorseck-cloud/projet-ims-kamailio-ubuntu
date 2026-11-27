@@ -1,0 +1,69 @@
+[alice] REGISTER 1 envoye depuis 192.168.1.30:5090
+<- SIP/2.0 100 Trying
+[alice] reponse : 401
+[alice] RAND=e10c34ad3f325780b034309957b348f0  RES=dff2f40511a04d04
+[alice] REGISTER 2 envoye
+<- SIP/2.0 100 Trying
+[alice] reponse : 200
+SIP/2.0 200 OK
+Via: SIP/2.0/UDP 192.168.1.30:5090;received=192.168.1.30;branch=z9hG4bKfd0529d47154;rport=5090
+From: <sip:001010000010001@ims.mnc001.mcc001.3gppnetwork.org>;tag=f3c3f3b5
+To: <sip:001010000010001@ims.mnc001.mcc001.3gppnetwork.org>;tag=8b7eb9a5e3b9e447c6af6d3f8bba621c-b3ec1cbd
+Call-ID: b9a96cd452a14b99beceda4108d35474
+CSeq: 2 REGISTER
+Contact: <sip:001010000010001@192.168.1.30:5090;alias=192.168.1.30~5090~1>;expires=540
+Path: <sip:term@pcscf.ims.mnc001.mcc001.3gppnetwork.org;lr>
+P-Associated-URI: <sip:10001@ims.mnc001.mcc001.3gppnetwork.org>, <tel:10001>, <sip:001010000010001@ims.mnc001.mcc001.3gppnetwork.org>
+Service-Route: <sip:orig@scscf.ims.mnc001.mcc001.3gppnetwork.org:6060;lr>
+Server: Kamailio S-CSCF
+Content-Length: 0
+
+
+[bob] REGISTER 1 envoye depuis 192.168.1.30:5091
+<- SIP/2.0 100 Trying
+[bob] reponse : 401
+[bob] RAND=34c588eba15bf8ff453606c370f27f9d  RES=dc1cad0cbf7c4607
+[bob] REGISTER 2 envoye
+<- SIP/2.0 100 Trying
+[bob] reponse : 200
+SIP/2.0 200 OK
+Via: SIP/2.0/UDP 192.168.1.30:5091;received=192.168.1.30;branch=z9hG4bKc07007476928;rport=5091
+From: <sip:001010000010002@ims.mnc001.mcc001.3gppnetwork.org>;tag=03223ada
+To: <sip:001010000010002@ims.mnc001.mcc001.3gppnetwork.org>;tag=8b7eb9a5e3b9e447c6af6d3f8bba621c-c07d8d89
+Call-ID: 96b7224530884184982969119ad84d13
+CSeq: 2 REGISTER
+Contact: <sip:001010000010002@192.168.1.30:5091;alias=192.168.1.30~5091~1>;expires=540
+Path: <sip:term@pcscf.ims.mnc001.mcc001.3gppnetwork.org;lr>
+P-Associated-URI: <sip:10002@ims.mnc001.mcc001.3gppnetwork.org>, <tel:10002>, <sip:001010000010002@ims.mnc001.mcc001.3gppnetwork.org>
+Service-Route: <sip:orig@scscf.ims.mnc001.mcc001.3gppnetwork.org:6060;lr>
+Server: Kamailio S-CSCF
+Content-Length: 0
+
+
+
+P-Associated-URI Alice : ['<sip:10001@ims.mnc001.mcc001.3gppnetwork.org>', '<tel:10001>', '<sip:001010000010001@ims.mnc001.mcc001.3gppnetwork.org>']
+P-Associated-URI Bob   : ['<sip:10002@ims.mnc001.mcc001.3gppnetwork.org>', '<tel:10002>', '<sip:001010000010002@ims.mnc001.mcc001.3gppnetwork.org>']
+Service-Route Alice    : ['<sip:orig@scscf.ims.mnc001.mcc001.3gppnetwork.org:6060;lr>']
+Appel : sip:10001@ims.mnc001.mcc001.3gppnetwork.org  ->  sip:10002@ims.mnc001.mcc001.3gppnetwork.org
+
+[Alice] <- SIP/2.0 100 Trying
+[Bob] <- INVITE sip:001010000010002@192.168.1.30:5091 SIP/2.0
+[Alice] <- SIP/2.0 180 Ringing
+[Alice] <- SIP/2.0 200 OK
+[Bob] <- ACK sip:001010000010002@192.168.1.30:5091 SIP/2.0
+[Bob] <- BYE sip:001010000010002@192.168.1.30:5091 SIP/2.0
+[Alice] <- SIP/2.0 200 OK
+
+=== Deroulement ===
+  INVITE ->
+  INVITE recu par Bob
+  Bob -> 180, 200
+  180 Ringing recu par Alice
+  200 OK (INVITE) recu par Alice
+  ACK envoye
+  ACK recu par Bob
+  BYE envoye
+  BYE recu par Bob, 200 envoye
+  200 OK (BYE) recu par Alice
+
+APPEL COMPLET REUSSI
