@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--This is the default iFC template used by PyHSS, variables come from the Jinja2 template passed inside diameter.py where you can additional variables if required -->
+<IMSSubscription>
+    <PrivateID>{{ iFC_vars['imsi'] }}@ims.mnc{{ iFC_vars['mnc'] }}.mcc{{ iFC_vars['mcc'] }}.3gppnetwork.org</PrivateID>
+    <ServiceProfile>
+        <PublicIdentity>
+            <Identity>sip:{{ iFC_vars['msisdn'] }}@ims.mnc{{ iFC_vars['mnc'] }}.mcc{{ iFC_vars['mcc'] }}.3gppnetwork.org</Identity>
+            <Extension>
+                <IdentityType>0</IdentityType>
+                <Extension>
+                    <AliasIdentityGroupID>1</AliasIdentityGroupID>
+                </Extension>
+            </Extension>
+        </PublicIdentity>
+        <PublicIdentity>
+            <Identity>tel:{{ iFC_vars['msisdn'] }}</Identity>
+            <Extension>
+                <IdentityType>0</IdentityType>
+                <Extension>
+                    <AliasIdentityGroupID>1</AliasIdentityGroupID>
+                </Extension>
+            </Extension>
+        </PublicIdentity>
+        <PublicIdentity>
+            <Identity>sip:{{ iFC_vars['imsi'] }}@ims.mnc{{ iFC_vars['mnc'] }}.mcc{{ iFC_vars['mcc'] }}.3gppnetwork.org</Identity>
+            <Extension>
+                <IdentityType>0</IdentityType>
+            </Extension>
+        </PublicIdentity>
+
+
+        <!-- Copy SIP REGISTER towards Application Server -->
+        
+        <!-- Copy SIP REGISTER towards SMSc -->
+        
+
+
+        <!-- SIP MESSAGE Traffic -->
+        
+
+        <!-- SIP USSD Traffic to USSD-GW-->
+        
+
+        <!-- SIP INVITE Traffic from Registered Sub-->
+        
+
+
+        <!-- SIP INVITE Traffic for calls to Unregistered Sub (TERMINATING_UNREGISTERED) -->
+        <!--  -->
+
+
+    </ServiceProfile>
+</IMSSubscription>
